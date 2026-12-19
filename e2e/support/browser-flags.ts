@@ -1,27 +1,26 @@
 // Command-line switches every test browser gets, with and without the extension.
 import { ASCII_HOST, IDN_HOST, USERINFO_HOST } from "./server.ts";
 
-// The features Playwright 1.64.1 turns off with its own --disable-features switch: the
+// The features Playwright 1.66.1 turns off with its own --disable-features switch: the
 // disabledFeatures list in playwright-core/lib/coreBundle.js (chromiumSwitches.ts in the
 // Playwright source). e2e/service-worker-controls.spec.ts compares this list with the switch
 // Playwright actually passes, so an upgrade that changes it fails there.
 export const PLAYWRIGHT_DISABLED_FEATURES: readonly string[] = [
   "AvoidUnnecessaryBeforeUnloadCheckSync",
   "DestroyProfileOnBrowserClose",
-  "DialMediaRouteProvider",
-  "GlobalMediaControls",
   "HttpsUpgrades",
+  "HttpsFirstBalancedModeAutoEnable",
   "LensOverlay",
   "MediaRouter",
   "PaintHolding",
+  "SuppressFullscreenFromUnfocusedView",
   "ThirdPartyStoragePartitioning",
-  "BlockOriginHeaderModificationOnRedirect",
   "AvoidCorsURLLoaderRestartOnRedirect",
-  "Translate",
-  "AutoDeElevate",
+  "TcpPortRandomizationWin",
   "OptimizationHints",
   "NetworkTimeServiceQuerying",
   "AimEnabled",
+  "PreconnectToSearch",
   "msForceBrowserSignIn",
   "msEdgeUpdateLaunchServicesPreferredVersion",
 ];
