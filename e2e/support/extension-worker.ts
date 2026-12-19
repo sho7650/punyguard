@@ -28,7 +28,7 @@ interface VersionWatch {
 async function watchExtensionVersion(page: Page, extension: Extension): Promise<VersionWatch> {
   const session = await page.context().newCDPSession(page);
   const scriptPrefix = `chrome-extension://${extension.id}/`;
-  let current: WorkerVersion | undefined = undefined;
+  let current: WorkerVersion | undefined;
   session.on("ServiceWorker.workerVersionUpdated", ({ versions }) => {
     for (const { versionId, scriptURL, runningStatus } of versions) {
       if (scriptURL.startsWith(scriptPrefix)) {
