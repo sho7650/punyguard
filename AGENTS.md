@@ -8,7 +8,7 @@ PunyGuard is a TypeScript Chrome extension that blocks deceptive navigation.
 - `e2e/`: Playwright scenarios and browser/server fixtures in `e2e/support/`.
 - `scripts/`: build and icon generation; `assets/icon.svg` supplies `icons/`; `_locales/` contains English and Japanese catalogs.
 - `manifest.json`: extension configuration. `dist/` is generated output.
-- `CONTEXT.md`, `docs/decisions.md`, and `docs/adr/`: vocabulary and architecture decisions; `tasks/` tracks requirements and plans.
+- `CONTEXT.md`: vocabulary. `docs/decisions.md`, `docs/adr/`, and the plans in `tasks/`: decisions, requirements, and plans up to 2026-12-20, frozen. Later decisions live in the Obsidian Vault and new tasks in Plane (see `CLAUDE.md`); `tasks/lessons.md` is still updated.
 
 ## Build, Test, and Development Commands
 
@@ -38,4 +38,4 @@ Follow Conventional Commits, as in `fix: treat the unspecified address :: as a p
 
 ## Compatibility & Configuration
 
-Preserve stored settings keys, rule IDs, and bundled output filenames. Consult ADR-0005 before changing persistence. Record project decisions in `docs/decisions.md`. Keep template-managed documents unchanged; update the template with `nix run .#update`, never `nix flake update`.
+Preserve stored settings keys, rule IDs, and bundled output filenames. Consult ADR-0005 before changing persistence. Do not add to `docs/decisions.md` or `docs/adr/`; record new decisions in the Obsidian Vault as described in `CLAUDE.md`. Keep template-managed documents unchanged; update the template with `nix run .#update`, never `nix flake update`.
