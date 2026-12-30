@@ -127,9 +127,9 @@ function showBlockedUrl({ href }: Readonly<Pick<URL, "href">>): void {
   requireElement("original-url", HTMLElement).textContent = shown.href;
   requireElement("details", HTMLElement).hidden = false;
   const { hostname, host, username, password } = shown;
-  showReasons({ hostname, host, username, password }).catch((error: unknown) => {
-    console.error("Failed to show why the page was blocked", error);
-  });
+  // No catch: loadSavedSettings never rejects, describeHost handles an undecodable host itself, and
+  // the only other throw is requireElement finding no element, a build mistake.
+  void showReasons({ hostname, host, username, password });
 }
 
 localize();
