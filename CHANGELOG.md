@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.4](https://github.com/sho7650/punyguard/compare/v0.4.3...v0.4.4) (2026-12-31)
+
+
+### Bug Fixes
+
+* give every install the same extension ID ([#27](https://github.com/sho7650/punyguard/issues/27)) ([bd9dd03](https://github.com/sho7650/punyguard/commit/bd9dd0328c2d4f901c2f2f35a2da752557eba47a))
+
 ## [0.4.3](https://github.com/sho7650/punyguard/compare/v0.4.2...v0.4.3) (2026-10-25)
 
 
