@@ -43,6 +43,8 @@ PunyGuard is distributed on GitHub only, not in the Chrome Web Store.
 
 To update, replace the folder's contents with the new release and click the reload button on the extension's card.
 
+When you update from v0.4.3 or earlier, the extension's ID changes, once, and Chrome treats it as a new extension. Check the [settings](#settings) and **Allow in Incognito** again: both go back to their defaults (everything blocked, not allowed in Incognito). The old, disabled PunyGuard card goes away when you restart Chrome.
+
 To build from source instead, see [Development](#development) and load `dist/`.
 
 ## Settings
