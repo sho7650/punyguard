@@ -140,6 +140,31 @@ test.describe("after the extension is reloaded, a Service Worker's page is block
   }
 });
 
+// A page can read the ID from the move to the warning page. Without "key" in manifest.json, Chrome
+// derives the ID from the folder's path, which would tell users apart and give the path away.
+test("the extension ID is the same whatever folder the extension is loaded from", async ({
+  extension,
+  profileDir,
+  server,
+}) => {
+  await extension.context.close();
+  const extensionDir = mkdtempSync(path.join(tmpdir(), "punyguard-dist-"));
+  cpSync(DIST, extensionDir, { recursive: true });
+  try {
+    const elsewhere = await launchExtension(
+      profileDir,
+      {},
+      secureOriginArgs(server.origins),
+      extensionDir,
+    );
+    await elsewhere.context.close();
+
+    expect(elsewhere.id).toBe(extension.id);
+  } finally {
+    removeUserDataDir(extensionDir);
+  }
+});
+
 // getPermissionWarningsByManifest needs no management permission (the chrome.management docs;
 // it answered from this extension's worker, 2026-10-20).
 test("blocking Service Worker pages adds no permission warning", async ({ extension }) => {

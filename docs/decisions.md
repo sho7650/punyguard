@@ -35,6 +35,7 @@ The decisions that came with the template are in [template-decisions.md](templat
 
 - **Decision**: `web_accessible_resources` in `manifest.json` keeps `use_dynamic_url: false`.
 - **Why**: With a fixed URL, any page can tell that PunyGuard is installed by trying to load `chrome-extension://<ID>/blocked.html`. An attacker who learns that can only switch to a trick without `xn--` labels, user info or IP address hosts, and such tricks were outside what PunyGuard guards against to begin with. Knowing it is installed does not weaken the protection.
+- **The ID is fixed too** (2026-12-31): `manifest.json` has a public `key`, so every install has the same extension ID. A page can read the ID from the move to the warning page (`event.destination.url` of the `navigate` event, 5 of 5 on 2026-12-30). Without `key`, Chrome derives the ID from the folder's path, so the ID told users apart across sites and let a page test guesses of the path. The private key was not kept: nothing here is signed with it. Do not change `key`: a new ID resets every user's settings.
 
 ## P5. Folders follow the concepts, and the coordinators sit at the top of `src/`
 

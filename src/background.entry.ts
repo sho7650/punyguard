@@ -75,7 +75,8 @@ const navigationStarts = createStartTracker({
 });
 
 // The settings are read here, after the page has committed: the redirected page may already
-// have run (a known limit), and what matters is that it ends on the warning page.
+// have run (a known limit), and it can escape the move by canceling it or by navigating on at
+// once (accepted, ADR-0004).
 async function moveRedirectedFrame(
   { tabId, documentId, url }: FrameUrl & { readonly documentId: string },
   start: string,
