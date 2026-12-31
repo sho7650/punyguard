@@ -1,8 +1,10 @@
 # Design decisions
 
-A record of what this project decided and why. When a decision changes, update its entry and note the reason for the change.
+> **Frozen on 2026-12-20.** This file and `docs/adr/` (ADR-0001 to ADR-0005) are kept as the record of decisions made up to that date, and are no longer updated. Later decisions are recorded outside this repository, in the maintainer's notes, numbered from ADR-0006.
 
-The decisions that came with the template are in [template-decisions.md](template-decisions.md). That file is replaced by `nix run .#update`, so record this project's decisions here.
+A record of what this project decided and why, up to 2026-12-20.
+
+The decisions that came with the template are in [template-decisions.md](template-decisions.md). That file is replaced by `nix run .#update`.
 
 ## P1. E2E code turns off `prefer-readonly-parameter-types`
 
